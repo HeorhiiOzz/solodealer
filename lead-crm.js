@@ -46,12 +46,12 @@
   addSeoCard('/pro-solodealer','Про SoloDealer','Як працює сервіс і що відбувається після заявки.');
   addSeoCard('/faq','Часті питання','Перший внесок, кредит, виплата, документи та актуальність авто.');
 
-  if(['/cars','/cars/','/cars.html'].includes(location.pathname)){
+  if(location.pathname==='/'||location.pathname===''){
     const brandAliases=['Solo Dealer','СолоДілер','Соло Ділер','Солодилер','Соло Дилер','solodealer.store'];
     if(!document.getElementById('brand-site-structured-data')){
       const schema=document.createElement('script');
       schema.id='brand-site-structured-data';schema.type='application/ld+json';
-      schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'SoloDealer',alternateName:brandAliases,url:'https://solodealer.store/cars'});
+      schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'SoloDealer',alternateName:brandAliases,url:'https://solodealer.store/'});
       document.head.appendChild(schema);
     }
     const seoBox=document.querySelector('.seo-box');

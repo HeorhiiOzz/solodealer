@@ -36,3 +36,7 @@
 @media(max-width:355px){.brand-text{font-size:11px}.dash-sidebar{display:none}}
 
 .mobile-login{display:none}@media(max-width:540px){.nav-links .mobile-login{display:block;border-top:1px solid var(--line);font-weight:700}}
+
+/* Service-led headline: longer localized words remain readable. */
+@media(min-width:871px){.hero-title{font-size:clamp(37px,4.25vw,67px)}}
+@media(max-width:540px){.hero-title{font-size:clamp(35px,9.2vw,54px)}}

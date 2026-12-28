@@ -1,14 +1,22 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {"source": "/cars", "destination": "/", "permanent": false},
+    {"source": "/auto/:id", "destination": "/", "permanent": false},
+    {"source": "/avto-pid-vyplatu", "destination": "/", "permanent": false},
+    {"source": "/avto-v-kredyt", "destination": "/", "permanent": false},
+    {"source": "/avto-bez-pershoho-vnesku", "destination": "/", "permanent": false},
+    {"source": "/avto-z-minimalnym-pershym-vneskom", "destination": "/", "permanent": false},
+    {"source": "/avto-pry-neidealnii-kredytnii-istorii", "destination": "/", "permanent": false},
+    {"source": "/avto-pid-vyplatu-dlia-taksi", "destination": "/", "permanent": false},
+    {"source": "/anketa", "destination": "/", "permanent": false},
+    {"source": "/pro-solodealer", "destination": "/", "permanent": false},
+    {"source": "/faq", "destination": "/", "permanent": false}
+  ],
   "rewrites": [
     {"source": "/api/upload", "destination": "/api/catalog?op=upload"},
     {"source": "/api/leads", "destination": "/api/clients?op=lead"},
-    {"source": "/sitemap.xml", "destination": "/api/sitemap"},
-    {"source": "/avto-bez-pershoho-vnesku", "destination": "/api/seo-landing?slug=avto-bez-pershoho-vnesku"},
-    {"source": "/avto-z-minimalnym-pershym-vneskom", "destination": "/api/seo-landing?slug=avto-z-minimalnym-pershym-vneskom"},
-    {"source": "/avto-pry-neidealnii-kredytnii-istorii", "destination": "/api/seo-landing?slug=avto-pry-neidealnii-kredytnii-istorii"},
-    {"source": "/avto-pid-vyplatu-dlia-taksi", "destination": "/api/seo-landing?slug=avto-pid-vyplatu-dlia-taksi"},
-    {"source": "/auto/:id", "destination": "/api/video-chunk?op=vehicle&id=:id"}
+    {"source": "/sitemap.xml", "destination": "/api/sitemap"}
   ],
   "headers": [
     {"source": "/admin", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]},
