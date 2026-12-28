@@ -6,19 +6,19 @@
   const fallback = {};
   document.querySelectorAll('[data-i18n]').forEach(el=>fallback[el.dataset.i18n]=el.textContent);
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>fallback[el.dataset.i18nAria]=el.getAttribute('aria-label'));
-  Object.assign(fallback,{'form.heading':'Запит на консультацію OZZ Business OS','form.notSent':'Опис підготовлено. Нічого не надіслано.','form.copied':'Скопійовано. Ви самі вирішуєте, кому надіслати опис.','form.copyFailed':'Виділіть і скопіюйте опис вручну.'});
-  let language='uk';
-  const t = key => dictionary[language]?.[key] ?? dictionary.uk?.[key] ?? fallback[key] ?? key;
+  Object.assign(fallback,{'form.heading':'OZZ Business OS consultation brief','form.notSent':'Brief prepared. Nothing has been sent.','form.copied':'Copied. Share the brief wherever you choose.','form.copyFailed':'Select and copy the brief manually.'});
+  let language='en';
+  const t = key => dictionary[language]?.[key] ?? dictionary.en?.[key] ?? fallback[key] ?? key;
   const form = document.getElementById('consult-form');
   const output = document.getElementById('form-output');
   const message = document.getElementById('form-message');
   const summary = document.getElementById('summary');
   const fields = ['industry','goal','tools'];
   function buildSummary() {
-    return t('form.heading') + '\n\n' + fields.map(id => t('form.'+id) + ': '+document.getElementById(id).selectedOptions[0].textContent.trim()).join('\n');
+    return t('form.heading') + '\n\n' + fields.map(id => {const label=t('form.'+id); return label+(label.endsWith('?')?' ':': ')+document.getElementById(id).selectedOptions[0].textContent.trim();}).join('\n');
   }
-  function applyLanguage(lang) {
-    if(!languages.includes(lang) || (lang!=='uk' && !dictionary[lang])) return;
+  function applyLanguage(lang, persist = false) {
+    if(!languages.includes(lang) || (lang!=='en' && !dictionary[lang])) return;
     language=lang;
     document.documentElement.lang=lang;
     localePicker.value=lang;
@@ -29,11 +29,11 @@
     if(dictionary[lang]?.['meta.title']) document.title=t('meta.title');
     if(dictionary[lang]?.['meta.description']) document.querySelector('meta[name=description]').content=t('meta.description');
     if(!output.hidden){summary.value=buildSummary();message.textContent=t('form.notSent');}
-    try{localStorage.setItem('ozz-marketing-locale-v1',lang);}catch{}
+    if(persist)try{localStorage.setItem('ozz-marketing-locale-v2',lang);}catch{}
   }
-  try{applyLanguage(localStorage.getItem('ozz-marketing-locale-v1') || 'uk');}catch{applyLanguage('uk');}
-  localePicker.addEventListener('change',()=>applyLanguage(localePicker.value));
-  document.querySelectorAll('[data-locale]').forEach(btn=>btn.addEventListener('click',()=>applyLanguage(btn.dataset.locale)));
+  try{const saved=localStorage.getItem('ozz-marketing-locale-v2');applyLanguage(languages.includes(saved)?saved:'en');}catch{applyLanguage('en');}
+  localePicker.addEventListener('change',()=>applyLanguage(localePicker.value,true));
+  document.querySelectorAll('[data-locale]').forEach(btn=>btn.addEventListener('click',()=>applyLanguage(btn.dataset.locale,true)));
   const toggle = document.querySelector('.mobile-toggle');
   const nav = document.getElementById('site-navigation');
   function closeMenu(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('open');}
